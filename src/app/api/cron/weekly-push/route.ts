@@ -213,9 +213,17 @@ export async function GET(req: NextRequest) {
       
       const downloadUrl = `${protocol}://${host}/api/download?week=${targetWeekStr}&groupId=${group.groupId}`;
 
+      const bdIconUrl = host && !host.startsWith('localhost')
+        ? `https://${host}/bdreport_logo.jpg`
+        : 'https://bd-report.vercel.app/bdreport_logo.jpg';
+
       const flexMessage = {
         type: 'flex',
         altText: `📊 สรุปรายงานประจำสัปดาห์ที่ ${weekNum} (${group.groupName})`,
+        sender: {
+          name: 'BD Report',
+          iconUrl: bdIconUrl,
+        },
         contents: {
           type: "bubble",
           size: "mega",
